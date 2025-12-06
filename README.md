@@ -1,59 +1,206 @@
-# GestorTareas
+Task Manager App – Angular + Firebase
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+Gestor de tareas con autenticación, CRUD completo, filtros dinámicos y Firestore.
 
-## Development server
+Características principales
 
-To start a local development server, run:
+1.  Autenticación con Firebase
 
-```bash
-ng serve
-```
+Registro con email y contraseña
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Inicio de sesión
 
-## Code scaffolding
+Logout con modal de confirmación
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Protección de rutas
 
-```bash
-ng generate component component-name
-```
+Redirección automática si el usuario ya está autenticado
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+2.  Dashboard / Listado de Tareas
 
-```bash
-ng generate --help
-```
+Incluye:
 
-## Building
+Header con:
 
-To build the project run:
+Nombre de la app
 
-```bash
-ng build
-```
+Correo del usuario autenticado
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Botón de logout (con confirmación)
 
-## Running unit tests
+Filtros:
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Filtrar por estado: Todas, Creada, En Proceso, Terminada, Cancelada
 
-```bash
-ng test
-```
+Filtrar por prioridad: Todas, Baja, Media, Alta
 
-## Running end-to-end tests
+Placeholder personalizado: “Filtrar por estado / prioridad”
 
-For end-to-end (e2e) testing, run:
+Cards de Tarea:
 
-```bash
-ng e2e
-```
+Cada tarjeta muestra:
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Título
 
-## Additional Resources
+Descripción truncada
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Estado (badge con color)
+
+Prioridad (badge)
+
+Fecha de vencimiento
+
+Indicador de tarea vencida
+
+Botones:
+
+Cambiar estado (solo si la tarea lo permite)
+
+Eliminar tarea
+
+Diseño:
+
+Distribución en grid responsivo
+
+Cards cuadradas, fondo gris claro
+
+Truncado de texto con line-clamp
+
+3.  Crear Tarea
+
+Formulario reactivo con validaciones:
+
+Campo Validación
+Título 3–100 caracteres
+Descripción 10–100 caracteres
+Fecha de vencimiento No puede ser fecha pasada
+Prioridad Obligatoria
+
+El campo fecha deshabilita días pasados
+Los inputs no permiten escribir más caracteres del máximo
+Botones: Crear tarea y Cancelar
+
+4.  Modal de Modificación de Estado
+
+Reglas implementadas:
+
+Estado actual Puede cambiar a
+Creada En Proceso / Cancelada
+En Proceso Terminada / Cancelada
+Terminada No se puede modificar
+Cancelada No se puede modificar
+Vencida No se puede modificar
+
+El modal incluye:
+
+Título
+
+Estado actual (badge)
+
+Fecha de vencimiento
+
+Advertencia si la tarea está vencida
+
+Selector de nuevo estado
+
+Botones Confirmar / Cancelar
+
+Mensaje “No se puede modificar esta tarea” cuando aplica
+
+5.  Modal de Eliminación
+
+Mensaje de confirmación
+
+Botones: Cancelar / Eliminar
+
+Estilos consistentes con el modal de estado
+
+Estructura del Proyecto
+src/
+├─ app/
+│ ├─ auth/ → Login / Register
+│ ├─ guards/ → AuthGuard
+│ ├─ services/ → AuthService, TaskService
+│ ├─ pages/
+│ │ ├─ dashboard/
+│ │ ├─ create-task/
+│ │ ├─ login/
+│ │ ├─ register/
+│ │ └─ ...
+│ ├─ components/
+│ │ ├─ task-card/
+│ │ ├─ status-modal/
+│ │ ├─ delete-modal/
+│ │ └─ logout-modal/
+│ ├─ models/
+│ │ └─ task.model.ts
+│ └─ app.routes.ts
+├─ environments/
+│ ├─ environment.ts (no se sube)
+│ ├─ environment.prod.ts (no se sube)
+│ └─ environment.example.ts ✔ versión pública
+
+🔧 Instalación
+
+Requisitos:
+
+Node >= 18
+
+Angular CLI >= 17
+
+Tener una cuenta de Firebase
+
+1️ Instalar dependencias
+npm install
+
+2 Configurar Firebase
+
+Crear archivo:
+src/environments/environment.ts
+
+export const environment = {
+firebase: {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_AUTH_DOMAIN",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_STORAGE_BUCKET",
+messagingSenderId: "YOUR_SENDER_ID",
+appId: "YOUR_APP_ID"
+},
+production: false
+};
+
+Y también:
+
+src/environments/environment.prod.ts con los mismos valores.
+
+Ejecutar el proyecto
+ng serve -o
+
+Firebase configurado
+
+El proyecto usa:
+
+Firebase Authentication
+
+Firestore Database
+
+Reglas basadas en usuario actual
+
+Colección:
+
+users/{uid}/tasks
+
+Protección de Rutas
+
+Usa AuthGuard:
+
+Si no estás autenticado → redirige a login
+
+Si ya estás logueado → evita acceder a login/register
+
+UI / UX
+
+Estilos puros con CSS (sin frameworks)
+
+Responsivo

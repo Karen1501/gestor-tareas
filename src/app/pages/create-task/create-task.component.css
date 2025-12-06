@@ -1,0 +1,94 @@
+.container {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #444;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border-color .2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #4a90e2;
+  outline: none;
+}
+
+textarea {
+  height: 80px;
+  resize: none;
+}
+
+small {
+  color: #d9534f;
+  font-size: 12px;
+  margin-top: 3px;
+  display: block;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background .2s ease;
+}
+
+button[type="submit"] {
+  background: #4a90e2;
+  color: white;
+}
+
+button[type="submit"]:hover:not([disabled]) {
+  background: #3b78c4;
+}
+
+button[type="submit"][disabled] {
+  background: #9fc2e6;
+  cursor: not-allowed;
+}
+
+.cancel {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.cancel:hover {
+  background: #cacaca;
+}

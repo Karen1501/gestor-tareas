@@ -1,0 +1,92 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 380px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  animation: fadeIn .2s ease-out;
+}
+
+h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.badge.status {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+}
+
+.badge.status.creada { background: #0ea5e9; }
+.badge.status.en-proceso { background: #f59e0b; }
+.badge.status.terminada { background: #10b981; }
+.badge.status.cancelada { background: #ef4444; }
+
+.expired-warning {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.no-change {
+  text-align: center;
+  padding: 15px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  color: #555;
+  font-size: 14px;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+button.cancel {
+  background: #ccc;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+}
+
+button.confirm {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+
+button.confirm:disabled {
+  background: #9bbcf5;
+  cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

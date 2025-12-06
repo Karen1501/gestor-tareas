@@ -1,0 +1,107 @@
+.task-card {
+  background: #f7f7f7;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: transform .15s ease;
+  min-height: 100px;          
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.task-desc {
+  margin: 10px 0;
+  color: #555;
+  font-size: 15px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  -webkit-line-clamp: 1;
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #fff;
+  text-transform: capitalize;
+  font-weight: bold;
+}
+
+.badge.priority.baja { background: #22c55e; }
+.badge.priority.media { background: #f59e0b; }
+.badge.priority.alta { background: #dc2626; }
+
+.badge.status.creada { background: #0ea5e9; }
+.badge.status.en-proceso { background: #f59e0b; }
+.badge.status.terminada { background: #10b981; }
+.badge.status.cancelada { background: #ef4444; }
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-secondary,
+.btn-danger {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.btn-secondary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-secondary:hover { background: #1d4ed8; }
+.btn-danger:hover { background: #b91c1c; }
+
+@media (max-width: 480px) {
+  .task-card {
+    min-height: 220px;
+    padding: 14px;
+  }
+
+  .task-title {
+    font-size: 16px;
+  }
+
+  .task-desc {
+    font-size: 14px;
+  }
+}

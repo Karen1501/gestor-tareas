@@ -1,0 +1,34 @@
+<div class="task-card" [class.expired]="isExpired()">
+  <div class="task-header">
+    <h3 class="task-title">{{ task.title }}</h3>
+
+    <span class="badge status" [ngClass]="formatStatus(task.status)">
+      {{ task.status }}
+    </span>
+  </div>
+
+  <p class="task-desc">{{ task.description }}</p>
+
+  <div class="task-meta">
+    <span class="badge priority" [ngClass]="task.priority | lowercase">
+      {{ task.priority }}
+    </span>
+
+    <span class="date">
+      Vence: <strong>{{ task.dueDate }}</strong>
+    </span>
+  </div>
+
+  <div *ngIf="isExpired()" class="expired-text">⚠ Tarea vencida</div>
+
+  <div class="task-actions">
+    <button
+      *ngIf="canChangeStatus()"
+      class="btn-secondary"
+      (click)="changeStatus.emit()"
+    >
+      Cambiar estado
+    </button>
+    <button class="btn-danger" (click)="delete.emit()">Eliminar</button>
+  </div>
+</div>

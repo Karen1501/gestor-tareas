@@ -1,0 +1,74 @@
+<header class="header">
+  <h1>Gestor de Tareas</h1>
+
+  <div class="user-info">
+    <span *ngIf="user$ | async as user">{{ user?.email }}</span>
+    <button (click)="openLogoutModal()">Logout</button>
+  </div>
+</header>
+
+<section class="filtros">
+  <div class="filtro-grupo">
+    <select [(ngModel)]="estadoFiltro">
+      <option value="" disabled selected>Filtrar por estado</option>
+      <option value="">Todas</option>
+      <option value="Creada">Creada</option>
+      <option value="En Proceso">En Proceso</option>
+      <option value="Terminada">Terminada</option>
+      <option value="Cancelada">Cancelada</option>
+    </select>
+  </div>
+
+  <div class="filtro-grupo">
+    <select [(ngModel)]="prioridadFiltro">
+      <option value="" disabled selected>Filtrar por Prioridad</option>
+      <option value="">Todas</option>
+      <option value="Baja">Baja</option>
+      <option value="Media">Media</option>
+      <option value="Alta">Alta</option>
+    </select>
+  </div>
+
+  <button class="btn-create" (click)="goToCreate()">Crear Tarea</button>
+</section>
+
+<section class="listado">
+  <h3>Listado de Tareas</h3>
+
+  <div *ngIf="tareasFiltradas.length === 0" class="no-tasks">
+    <p>Aún no hay tareas creadas</p>
+    <button routerLink="/create-task" class="btn-create">
+      Crear nueva tarea
+    </button>
+  </div>
+
+  <div class="grid-tasks">
+    <app-task-card
+      *ngFor="let tarea of tareasFiltradas"
+      [task]="tarea"
+      (changeStatus)="openModal(tarea)"
+      (delete)="openDeleteModal(tarea)"
+    />
+  </div>
+
+  <app-status-modal
+    *ngIf="selectedTask"
+    [task]="selectedTask"
+    (close)="closeModal()"
+    (confirm)="confirmStatus($event)"
+  >
+  </app-status-modal>
+
+  <app-delete-modal
+    *ngIf="deleteTask"
+    [task]="deleteTask"
+    (cancel)="cancelDelete()"
+    (confirmDelete)="confirmDelete()"
+  ></app-delete-modal>
+
+  <app-logout-modal
+    *ngIf="showLogoutModal"
+    (cancel)="closeLogoutModal()"
+    (confirm)="confirmLogout()"
+  ></app-logout-modal>
+</section>

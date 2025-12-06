@@ -1,0 +1,50 @@
+<div class="overlay">
+  <div class="modal">
+    <h2>Cambiar estado de la tarea</h2>
+
+    <h3>{{ task.title }}</h3>
+
+    <p>
+      Estado actual:
+      <span class="badge status" [ngClass]="formatStatus(task.status)">
+        {{ task.status }}
+      </span>
+    </p>
+
+    <p>
+      Fecha de vencimiento:
+      <strong>{{ task.dueDate }}</strong>
+    </p>
+
+    <p *ngIf="isExpired()" class="expired-warning">
+      Esta tarea está vencida. No se puede modificar.
+    </p>
+
+    <div *ngIf="noOptions">
+      <p class="no-change">No se puede modificar esta tarea.</p>
+    </div>
+
+    <div *ngIf="!noOptions">
+      <label>Nuevo estado:</label>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="">Selecciona...</option>
+        <option *ngFor="let opt of allowedStatuses" [value]="opt">
+          {{ opt }}
+        </option>
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button class="cancel" (click)="close.emit()">Cancelar</button>
+
+      <button
+        class="confirm"
+        [disabled]="!selectedStatus || noOptions"
+        (click)="confirmChange()"
+      >
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>

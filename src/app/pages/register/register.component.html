@@ -1,0 +1,18 @@
+<div class="container">
+  <h2>Crear Cuenta</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <input formControlName="email" placeholder="Email" type="email" />
+    <input
+      formControlName="password"
+      placeholder="Contraseña"
+      type="password"
+    />
+    <button [disabled]="form.invalid">Registrarme</button>
+  </form>
+
+  <p>
+    ¿Ya tienes cuenta?
+    <a routerLink="/login">Inicia sesión</a>
+  </p>
+</div>

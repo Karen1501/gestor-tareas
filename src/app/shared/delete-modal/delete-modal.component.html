@@ -1,0 +1,19 @@
+<div class="modal-backdrop">
+  <div class="modal-container">
+    <h2 class="modal-title">Eliminar tarea</h2>
+
+    <div class="modal-body">
+      <p>¿Estás seguro de que deseas eliminar?</p>
+      <p>
+        <strong>{{ task.title }}</strong>
+      </p>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+      <button class="btn-confirm btn-danger" (click)="confirmDelete.emit()">
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>

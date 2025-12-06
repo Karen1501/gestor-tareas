@@ -1,0 +1,61 @@
+<div class="container">
+  <h2>Crear Nueva Tarea</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>Título</label>
+    <input
+      type="text"
+      formControlName="title"
+      placeholder="Título de la tarea"
+      minlength="3"
+      maxlength="100"
+    />
+    <small *ngIf="form.controls.title.invalid && form.controls.title.touched">
+      El título debe tener entre 3 y 100 caracteres.
+    </small>
+
+    <label>Descripción</label>
+    <textarea
+      formControlName="description"
+      placeholder="Descripción detallada"
+      minlength="10"
+      maxlength="100"
+    ></textarea>
+    <small
+      *ngIf="
+        form.controls.description.invalid && form.controls.description.touched
+      "
+    >
+      La descripción debe tener entre 10 y 100 caracteres.
+    </small>
+
+    <label>Fecha de vencimiento</label>
+    <input type="date" formControlName="dueDate" [min]="today" />
+    <small *ngIf="form.controls.dueDate.errors?.['required']">
+      La fecha es obligatoria.
+    </small>
+
+    <small *ngIf="form.controls.dueDate.errors?.['pastDate']">
+      La fecha no puede ser anterior a hoy.
+    </small>
+
+    <label>Prioridad</label>
+    <select formControlName="priority">
+      <option value="">Selecciona una prioridad</option>
+      <option value="Baja">Baja</option>
+      <option value="Media">Media</option>
+      <option value="Alta">Alta</option>
+    </select>
+
+    <small
+      *ngIf="form.controls.priority.invalid && form.controls.priority.touched"
+    >
+      La prioridad es obligatoria.
+    </small>
+
+    <div class="buttons">
+      <button type="submit" [disabled]="form.invalid">Crear Tarea</button>
+      <button type="button" class="cancel" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+</div>
